@@ -38,9 +38,11 @@ public class InstrumentationScope
 public class LogRecord
 {
     [ProtoMember(1)] public ulong TimeUnixNano { get; set; }
-    [ProtoMember(2)] public string? SeverityText { get; set; }
-    [ProtoMember(3)] public AnyValue? Body { get; set; }
-    [ProtoMember(4)] public List<KeyValue> Attributes { get; set; } = new();
+    // field 2 = severity_number (int32, omitted)
+    [ProtoMember(3)] public string? SeverityText { get; set; }
+    // field 4 = reserved
+    [ProtoMember(5)] public AnyValue? Body { get; set; }
+    [ProtoMember(6)] public List<KeyValue> Attributes { get; set; } = new();
 }
 
 [ProtoContract]
